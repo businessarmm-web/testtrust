@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Sandeep Singh</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="emergency-strip">Emergency Service? Call or Text Now: (XXX) XXX-XXXX</div>
+    <div class="nav-shell">
+      <a class="brand" href="index.html"><span class="brand-mark">SS</span><span class="brand-text"><span>Sandeep</span><span>Singh</span><small>Handyman</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation"><ul class="nav-list"><li><a class="nav-link" href="index.html">Home</a></li><li class="has-dropdown"><a class="dropdown-trigger" href="services.html" aria-expanded="false">Services</a><div class="services-dropdown" data-services-menu></div></li><li><a class="nav-link" href="our-works.html">Our Works</a></li><li><a class="nav-link active" href="about.html">About</a></li><li><a class="nav-link" href="reviews.html">Reviews</a></li><li><a class="nav-link" href="contact.html">Contact</a></li></ul></nav>
+      <div class="header-actions"><a class="btn call-btn" href="tel:+10000000000">Call Now</a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </div>
+  </header>
+  <main class="page-main">
+    <section class="page-hero"><div class="section-inner"><p class="eyebrow">About</p><h1>Practical, respectful handyman service.</h1><p class="lead">Sandeep Singh helps homeowners and small businesses handle installation and repair jobs with clear communication from the start.</p></div></section>
+    <section class="section"><div class="section-inner split"><div class="placeholder-image">Sandeep Singh profile photo placeholder</div><div class="about-copy"><p class="eyebrow">Meet Sandeep</p><h2>A dependable local contact for everyday fixes.</h2><p>Use this page for Sandeep's real story, experience, service area, licensing notes, and values. The design is ready for a professional profile photo and trust-building details.</p><p>For now, the copy stays careful and honest: installations, replacements, repairs, and handyman support for common home and small business needs.</p><ul class="feature-list"><li>Clear quotes before work begins</li><li>Respectful scheduling and communication</li><li>Residential and commercial service placeholders</li></ul><div class="hero-actions"><button class="btn btn-primary" type="button" data-open-quote>Request Quote</button><a class="btn btn-secondary" href="contact.html">Contact Sandeep</a></div></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>&copy; <span data-year></span> Sandeep Singh. All rights reserved.</span><a href="tel:+10000000000">Call or text: (XXX) XXX-XXXX</a></div></footer>
+  <script src="services-data.js"></script><script>const menu=document.querySelector("[data-services-menu]");window.SERVICES.forEach(s=>menu&&menu.insertAdjacentHTML("beforeend",`<a href="services/${s.slug}.html">${s.title}</a>`));</script><script src="script.js"></script><script src="quote-form.js"></script>
+</body>
+</html>

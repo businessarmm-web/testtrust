@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviews | Sandeep Singh</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="emergency-strip">Emergency Service? Call or Text Now: (XXX) XXX-XXXX</div>
+    <div class="nav-shell">
+      <a class="brand" href="index.html"><span class="brand-mark">SS</span><span class="brand-text"><span>Sandeep</span><span>Singh</span><small>Handyman</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation"><ul class="nav-list"><li><a class="nav-link" href="index.html">Home</a></li><li class="has-dropdown"><a class="dropdown-trigger" href="services.html" aria-expanded="false">Services</a><div class="services-dropdown" data-services-menu></div></li><li><a class="nav-link" href="our-works.html">Our Works</a></li><li><a class="nav-link" href="about.html">About</a></li><li><a class="nav-link active" href="reviews.html">Reviews</a></li><li><a class="nav-link" href="contact.html">Contact</a></li></ul></nav>
+      <div class="header-actions"><a class="btn call-btn" href="tel:+10000000000">Call Now</a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </div>
+  </header>
+  <main class="page-main">
+    <section class="page-hero"><div class="section-inner"><p class="eyebrow">Reviews</p><h1>Customer review placeholders.</h1><p class="lead">Replace these sample cards with real testimonials once Sandeep has approved review copy.</p></div></section>
+    <section class="section"><div class="section-inner"><div class="grid grid-3">
+      <article class="card review-card"><div class="rating">★★★★★</div><h3>Homeowner Name</h3><p>"Sandeep was responsive, clear about the work, and left the area clean."</p></article>
+      <article class="card review-card"><div class="rating">★★★★★</div><h3>Business Owner</h3><p>"He helped us solve a small electrical issue quickly and explained the options."</p></article>
+      <article class="card review-card"><div class="rating">★★★★★</div><h3>Local Customer</h3><p>"The new light fixture looks great and the quote was easy to understand."</p></article>
+      <article class="card review-card"><div class="rating">★★★★★</div><h3>Property Manager</h3><p>"Reliable communication and practical help with several repair items."</p></article>
+      <article class="card review-card"><div class="rating">★★★★★</div><h3>Resident</h3><p>"My outlet repair was handled professionally and on schedule."</p></article>
+      <article class="card review-card"><div class="rating">★★★★★</div><h3>Neighbor</h3><p>"Friendly service and a straightforward process from call to completion."</p></article>
+    </div></div></section>
+    <section class="cta-band"><div class="section-inner split"><div><h2>Ready to talk through your project?</h2><p>Use the quote form or call directly for the fastest response.</p></div><button class="btn btn-primary" type="button" data-open-quote>Contact Sandeep</button></div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>&copy; <span data-year></span> Sandeep Singh. All rights reserved.</span><a href="tel:+10000000000">Call or text: (XXX) XXX-XXXX</a></div></footer>
+  <script src="services-data.js"></script><script>const menu=document.querySelector("[data-services-menu]");window.SERVICES.forEach(s=>menu&&menu.insertAdjacentHTML("beforeend",`<a href="services/${s.slug}.html">${s.title}</a>`));</script><script src="script.js"></script><script src="quote-form.js"></script>
+</body>
+</html>

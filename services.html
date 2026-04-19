@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services | Sandeep Singh</title>
+  <meta name="description" content="Handyman and electrical installation and repair services from Sandeep Singh.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="emergency-strip">Emergency Service? Call or Text Now: (XXX) XXX-XXXX</div>
+    <div class="nav-shell">
+      <a class="brand" href="index.html" aria-label="Sandeep Singh home"><span class="brand-mark">SS</span><span class="brand-text"><span>Sandeep</span><span>Singh</span><small>Handyman</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li class="has-dropdown">
+            <a class="dropdown-trigger active" href="services.html" aria-expanded="false">Services</a>
+            <div class="services-dropdown" data-services-menu></div>
+          </li>
+          <li><a class="nav-link" href="our-works.html">Our Works</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="reviews.html">Reviews</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions"><a class="btn call-btn" href="tel:+10000000000">Call Now</a><button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="section-inner">
+        <p class="eyebrow">Services</p>
+        <h1>Installation and repair help from Sandeep Singh.</h1>
+        <p class="lead">Browse the full service list, then request a quote for your home or business.</p>
+        <div class="hero-actions"><button class="btn btn-primary" type="button" data-open-quote>Request Quote</button></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-inner">
+        <div class="grid grid-3" data-services-grid></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><span>&copy; <span data-year></span> Sandeep Singh. All rights reserved.</span><a href="tel:+10000000000">Call or text: (XXX) XXX-XXXX</a></div></footer>
+  <script src="services-data.js"></script>
+  <script>
+    const menu = document.querySelector("[data-services-menu]");
+    const grid = document.querySelector("[data-services-grid]");
+    window.SERVICES.forEach((service) => {
+      if (menu) menu.insertAdjacentHTML("beforeend", `<a href="services/${service.slug}.html">${service.title}</a>`);
+      if (grid) grid.insertAdjacentHTML("beforeend", `<article class="card card-accent service-card"><p class="eyebrow">${service.category}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="card-link" href="services/${service.slug}.html">Read more</a></article>`);
+    });
+  </script>
+  <script src="script.js"></script>
+  <script src="quote-form.js"></script>
+</body>
+</html>
