@@ -282,11 +282,18 @@ textarea {
   cursor: pointer;
   font-weight: 850;
   letter-spacing: 0.03em;
-  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+  box-shadow: 0 0 0 rgba(20, 21, 24, 0);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(20, 21, 24, 0.12);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  box-shadow: 0 4px 12px rgba(20, 21, 24, 0.1);
+  transform: translateY(0);
 }
 
 .btn-primary {
@@ -395,6 +402,38 @@ textarea {
 
 .hero .hero-actions {
   justify-content: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 4.8vw, 4.35rem);
+}
+
+.hero::before {
+  animation: heroImageSettle 900ms ease-out both;
+}
+
+.hero .hero-content > * {
+  animation: heroIntro 620ms ease-out both;
+}
+
+.hero .hero-content > *:nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.hero .hero-content > *:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.hero .hero-content > *:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.hero .hero-content > *:nth-child(4) {
+  animation-delay: 320ms;
+}
+
+.hero .hero-content > *:nth-child(5) {
+  animation-delay: 400ms;
 }
 
 .eyebrow {
@@ -516,6 +555,14 @@ h3 {
   background: var(--white);
   padding: 26px;
   box-shadow: 0 10px 26px rgba(20, 21, 24, 0.06);
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: rgba(244, 162, 58, 0.55);
+  box-shadow: 0 18px 42px rgba(20, 21, 24, 0.12);
+  transform: translateY(-4px);
 }
 
 .card-accent {
@@ -600,6 +647,12 @@ h3 {
   display: grid;
   gap: 18px;
   justify-items: center;
+  transition: transform 220ms ease;
+}
+
+.service-tile:hover,
+.service-tile:focus {
+  transform: translateY(-3px);
 }
 
 .service-image-placeholder {
@@ -1033,6 +1086,79 @@ h3 {
   display: block;
 }
 
+.motion-ready .reveal {
+  --reveal-delay: 0ms;
+  opacity: 0;
+  filter: blur(3px);
+  transform: translateY(24px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    filter 720ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay);
+  will-change: opacity, filter, transform;
+}
+
+.motion-ready .reveal-up {
+  transform: translateY(24px);
+}
+
+.motion-ready .reveal-left {
+  transform: translateX(-24px);
+}
+
+.motion-ready .reveal-right {
+  transform: translateX(24px);
+}
+
+.motion-ready .reveal-scale {
+  transform: translateY(20px) scale(0.97);
+}
+
+.motion-ready .reveal.reveal-visible,
+.motion-ready .reveal-up.reveal-visible,
+.motion-ready .reveal-left.reveal-visible,
+.motion-ready .reveal-right.reveal-visible,
+.motion-ready .reveal-scale.reveal-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(0, 0) scale(1);
+}
+
+.motion-ready .card.reveal.reveal-visible:hover,
+.motion-ready .card.reveal.reveal-visible:focus-within {
+  transform: translateY(-4px);
+}
+
+.motion-ready .service-tile.reveal.reveal-visible:hover,
+.motion-ready .service-tile.reveal.reveal-visible:focus {
+  transform: translateY(-3px);
+}
+
+@keyframes heroIntro {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroImageSettle {
+  from {
+    transform: scale(1.025);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
 @media (max-width: 980px) {
   .nav-shell {
     grid-template-columns: 1fr;
@@ -1207,5 +1333,53 @@ h3 {
   .bottom-phone,
   .bottom-quote-btn {
     min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal.is-visible,
+  .reveal-up.is-visible,
+  .reveal-left.is-visible,
+  .reveal-right.is-visible,
+  .reveal-scale.is-visible,
+  .reveal.reveal-visible,
+  .reveal-up.reveal-visible,
+  .reveal-left.reveal-visible,
+  .reveal-right.reveal-visible,
+  .reveal-scale.reveal-visible {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .btn:hover,
+  .card:hover,
+  .card:focus-within,
+  .service-tile:hover,
+  .service-tile:focus,
+  .service-preview-card:hover .service-card-image img,
+  .service-preview-card:focus-within .service-card-image img,
+  .service-tile:hover .service-image-placeholder img,
+  .service-tile:focus .service-image-placeholder img,
+  .bottom-quote-btn:hover {
+    transform: none;
   }
 }
